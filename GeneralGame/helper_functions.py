@@ -15,6 +15,7 @@ helper functions
 import os
 import random
 import string
+import subprocess
 import time
 from colorama import Style
 
@@ -40,8 +41,25 @@ def print_lines(lines: list, delay: int = 0):
 
 
 def addToClipBoard(text):
-    command = 'echo | set /p nul=' + text.strip() + '| clip'
-    os.system(command)
+    """Copy `text` to the clipboard, where there is one.
+
+    This used to run a Windows shell command unconditionally, so on Linux
+    every riddle printed the shell's complaints about it straight into the
+    player's terminal. Passing the text as an argument rather than
+    interpolating it into a shell string also keeps riddle data out of the
+    shell.
+    """
+    if os.name != 'nt':
+        return
+    try:
+        subprocess.run(['clip'], input=text.strip().encode('utf-8'),
+                       check=False, capture_output=True)
+    except OSError:
+        pass
+
+
+def has_clipboard() -> bool:
+    return os.name == 'nt'
 
 
 def get_indices_of_element_in_list(alist: list, value_to_check) -> list[int]:

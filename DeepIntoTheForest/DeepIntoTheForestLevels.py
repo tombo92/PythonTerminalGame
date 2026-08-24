@@ -18,7 +18,7 @@ from dialogues import Success, Prolog, Failure, Info, Question
 from GeneralGame.player import Player
 from GeneralGame.helper_functions import (addToClipBoard, clear_terminal, encode_text,
                                           get_indices_of_element_in_list,
-                                          is_input_valid, print_lines,
+                                          has_clipboard, is_input_valid, print_lines,
                                           split_dialog)
 from GeneralGame.icons import Icons
 from GeneralGame.riddle import Riddle
@@ -69,13 +69,18 @@ class ForestLevel0(Riddle):
         input("\nPress Enter to continue...")
 
     def _give_necessary_information(self):
+        clipboard_rule = (
+            "\t \x1B[1m5\033[0m. All necessary information are automatically copied into the clipboard."
+            if has_clipboard() else
+            "\t \x1B[1m5\033[0m. Everything you need is on the screen — scroll back if you lose it."
+        )
         print_lines([
             "\t \x1B[1m1\033[0m. Use whatever you like (except the internet of cause).",
             "\t \x1B[1m2\033[0m. After you die you have to start from the beginning" +
             " (you heard right: reincarnation).",
             "\t \x1B[1m3\033[0m. Sometimes you have to press enter to continue your journey.",
             "\t \x1B[1m4\033[0m. Most of the time it is enough to enter the first letter of the possible answers.",
-            "\t \x1B[1m5\033[0m. All necessary information are automatically copied into the clipboard.",
+            clipboard_rule,
             "\t \x1B[1m6\033[0m. Don't blame our perfect creator (yes, praise Tom) for your failur.",
             "\t \x1B[1m7\033[0m. Be smart and persistant to receive your reward."], delay=2)
 

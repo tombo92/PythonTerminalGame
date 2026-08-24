@@ -15,6 +15,7 @@ DeepIntoTheForest-Game main file
 
 import random
 import time
+import os
 import webbrowser
 from DeepIntoTheForestLevels import (ForestLevel0, ForestLevel1, ForestLevel2, ForestLevel3,
                                      ForestLevel4, ForestLevel5, ForestLevel6, ForestLevel7,
@@ -100,7 +101,10 @@ class Game(TerminalGame):
 
     def stop(self):
         print("bye bye bye, bye bye (in a NSYNC way...)")
-        webbrowser.open("https://www.youtube.com/watch?v=Eo-KmOd3i7s#t=01m04s")
+        # Hosted in a browser terminal there is no display to open, and the
+        # attempt happens on the server rather than on the player's machine.
+        if os.name == "nt" or os.environ.get("DISPLAY"):
+            webbrowser.open("https://www.youtube.com/watch?v=Eo-KmOd3i7s#t=01m04s")
 
 
 # =========================================================================== #

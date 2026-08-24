@@ -36,6 +36,17 @@ except Exception:  # ImportError, or no display to attach to
 #  SECTION: Global definitions
 # =========================================================================== #
 
+def _move_hint() -> str:
+    """The hint must match the input the player can actually give.
+
+    Redrawing the dungeon reprinted "use the arrow keys" on every step, so
+    the web terminal contradicted its own opening instructions.
+    """
+    if _HAS_KEYBOARD:
+        return "\nUse the arrow keys to move."
+    return "\nType w/a/s/d (or up/down/left/right) and press Enter to move."
+
+
 # =========================================================================== #
 #  SECTION: Class definitions
 # =========================================================================== #
@@ -211,10 +222,7 @@ class Dungeon:
     def start_quest(self) -> bool:
         rainbow: bool = False
         self._draw_dungeon()
-        if _HAS_KEYBOARD:
-            print("\nUse the arrow keys to move.")
-        else:
-            print("\nType w/a/s/d (or up/down/left/right) and press Enter to move.")
+        print(_move_hint())
         while not self._puzzle_solved:
             direction = self._read_direction()
             if direction is None:
@@ -250,7 +258,7 @@ class Dungeon:
             if (self._persecuter.x, self._persecuter.y) == (self._pursued.x, self._pursued.y):
                 return False
             self._draw_dungeon(center=True, rainbow=rainbow)
-            print("\nUse the arrow keys to move.")
+            print(_move_hint())
         return True
 
     def _draw_dungeon(self, center: bool = False, rainbow: bool = False):

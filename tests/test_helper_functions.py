@@ -4,11 +4,15 @@ Tests for GeneralGame/helper_functions.py.
 All functions tested here are pure (no I/O, no side-effects) so no mocking is
 needed beyond suppressing the "invalid input" print() inside is_input_valid().
 """
+import os
+
 import pytest
 from GeneralGame.helper_functions import (
+    addToClipBoard,
     caesar,
     encode_text,
     get_indices_of_element_in_list,
+    has_clipboard,
     is_input_valid,
     replace_character,
     reset_colors,
@@ -164,3 +168,40 @@ class TestResetColors:
         colored = rainbow_str(original)
         recovered = reset_colors(colored)
         assert recovered == original
+
+
+class TestClipboard:
+    """The clipboard helper ran a Windows shell command on every platform.
+
+    Played through the web terminal that meant the shell's complaints about
+    it were printed into the middle of the player's riddle.
+    """
+
+    def test_has_clipboard_matches_platform(self):
+        assert has_clipboard() == (os.name == 'nt')
+
+    @pytest.mark.skipif(os.name == 'nt', reason="Windows really does have a clipboard")
+    def test_no_shell_is_spawned_without_a_clipboard(self, monkeypatch):
+        called = []
+        monkeypatch.setattr(os, "system", lambda cmd: called.append(cmd))
+        addToClipBoard("treasure map")
+        assert called == []
+
+    @pytest.mark.skipif(os.name == 'nt', reason="Windows really does have a clipboard")
+    def test_riddle_data_never_reaches_a_shell(self, monkeypatch):
+        called = []
+        monkeypatch.setattr(os, "system", lambda cmd: called.append(cmd))
+        addToClipBoard("; rm -rf /")
+        assert called == []
+
+
+class TestMoveHint:
+    """Redrawing the dungeon reprinted the hint, ignoring the input mode."""
+
+    def test_hint_matches_the_available_input(self, monkeypatch):
+        from GeneralGame import dungeon_quest
+
+        monkeypatch.setattr(dungeon_quest, "_HAS_KEYBOARD", False)
+        assert "w/a/s/d" in dungeon_quest._move_hint()
+        monkeypatch.setattr(dungeon_quest, "_HAS_KEYBOARD", True)
+        assert "arrow keys" in dungeon_quest._move_hint()
