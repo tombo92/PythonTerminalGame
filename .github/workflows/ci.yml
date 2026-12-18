@@ -15,18 +15,26 @@
 name: CI/CD
 
 on:
+  # Feature branches are checked by their pull request; pushing to them
+  # used to start a second, identical run.
   push:
-    branches: ["**"]
+    branches: [master, develop]
     paths-ignore:
       - "**.md"
       - ".gitignore"
       - "LICENSE"
       - "DeepIntoTheForest/dist/**"
   pull_request:
-    branches: [master]
+    branches: [master, develop]
 
 permissions:
   contents: write
+
+# A newer commit cancels the older run of the same branch or pull request.
+# master is never cancelled: its run commits VERSION, tags and releases.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
 jobs:
   # ---------------------------------------------------------------------------
