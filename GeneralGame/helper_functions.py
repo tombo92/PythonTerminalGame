@@ -71,7 +71,7 @@ def get_indices_of_element_in_list(alist: list, value_to_check) -> list[int]:
 
 
 def clear_terminal():
-    os.system('cls' if os.name == 'nt' else 'clear')
+    os.system('cls' if os.name == 'nt' else 'clear')  # noqa: S605 - fester Text, keine Eingabe
 
 
 def caesar(plaintext: str, shift: int) -> str:
