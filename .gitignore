@@ -7,3 +7,5 @@ __pycache__/
 ### EXECUTABLE ###
 build/
 *.spec
+### Secrets ###
+.env
