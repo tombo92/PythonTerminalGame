@@ -375,8 +375,6 @@ class ForestLevel6(Riddle):
     def _print_icon_and_lives(self):
         print(Label.LEVEL_6)
         print(f"\t{self._return_life_icons()}\n")
-        print("\n\033[1;4mATTENTION\033[0m: Exterminators are to expensive for the developer," +
-              " maybe some bugs can be found in this level.\n")
 
     def _print_prolog(self):
         print_lines(split_dialog(Prolog.LEVEL_6_A) +
@@ -508,7 +506,7 @@ class ForestLevel8(Riddle):
             return self.answer == str(420)
 
     def _generate_riddle_data(self):
-        plaintext = "fünfhundertfünfzig minus siebenunddreissig mal vier plus achtzehn"
+        plaintext = "five hundred fifty minus thirty seven times four plus eighteen"
         self.riddle_data: str = encode_text(plaintext, self.player.name)
 
 

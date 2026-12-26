@@ -89,9 +89,6 @@ class Game(TerminalGame):
                 first_try = True
             elif self.level == 0:
                 break
-            elif self.level == 8:
-                self.level = 1
-                self.player.life_counter = 3
             else:
                 first_try = False
                 self.player.life_counter -= 1

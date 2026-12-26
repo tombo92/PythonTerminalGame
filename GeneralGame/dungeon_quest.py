@@ -275,7 +275,9 @@ class Dungeon:
                 line = rainbow_str(line)
             line = self._add_color(line)
             if lower_line <= y <= upper_line:
-                print('\t' * 5 + line)
+                # Centred in a wide console; a browser on a phone is about
+                # as wide as the map itself, so no indent there.
+                print(('\t' * 5 if _HAS_KEYBOARD else '') + line)
 
     def _open_exit(self):
         """
