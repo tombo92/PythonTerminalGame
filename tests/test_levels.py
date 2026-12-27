@@ -190,10 +190,8 @@ class TestForestLevel3StarMap:
             level._generate_riddle_data()
             drawing = level._render_star_map()
             rows = drawing.rstrip("\n").split("\n")
-            origin_row = next(i for i, row in enumerate(rows) if "+" in row or "-" in row)
-            origin_col = rows[origin_row].find("+")
-            if origin_col < 0:      # a star sits on the player's spot
-                continue
+            origin_row = next(i for i, row in enumerate(rows) if "+" in row)
+            origin_col = rows[origin_row].index("+")
             x, y = level.constellation[-1]
             rise = int(abs(y) + 0.5) * (1 if y > 0 else -1)
             assert rise != 0

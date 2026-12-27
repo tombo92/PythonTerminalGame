@@ -213,8 +213,8 @@ class ForestLevel3(Riddle):
     def _render_star_map(self) -> str:
         """Draw the stars: the browser terminal has no clipboard to plot from.
 
-        The last CONSTELLATION_SIZE stars before the background stars form
-        the figure ('*'); the others are '.'. '+' is the player.
+        The stars in self.constellation form the figure ('*'), the background
+        stars are '.'. '+' is the player.
         """
         stars = self.riddle_data[1]
         # two columns per unit, one row per unit. Half steps round away from
@@ -230,7 +230,6 @@ class ForestLevel3(Riddle):
             grid[top][col - left] = '-'
         for row in range(bottom, top + 1):
             grid[top - row][-left] = '|'
-        grid[top][-left] = '+'
         figure = set(self.constellation)
         for point, (col, row) in zip(stars, cells):
             if point not in figure:
@@ -238,6 +237,7 @@ class ForestLevel3(Riddle):
         for point, (col, row) in zip(stars, cells):
             if point in figure:
                 grid[top - row][col - left] = '*'
+        grid[top][-left] = '+'  # last: a star must not hide the player
         return "\n".join(''.join(line).rstrip() for line in grid) + "\n"
 
     def _calculate_correct_answer(self):
