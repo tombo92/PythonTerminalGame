@@ -12,6 +12,7 @@ Levels of the DeepIntoTheForest game
 # =========================================================================== #
 #  SECTION: Imports
 # =========================================================================== #
+import math
 import random
 import time
 from dialogues import Success, Prolog, Failure, Info, Question
@@ -207,6 +208,37 @@ class ForestLevel3(Riddle):
     def _give_necessary_information(self):
         addToClipBoard(str(self.riddle_data[1]))
         print_lines(split_dialog(Info.LEVEL_3) + [Icons.coords.value], 3)
+        print(self._render_star_map())
+
+    def _render_star_map(self) -> str:
+        """Draw the stars: the browser terminal has no clipboard to plot from.
+
+        The last CONSTELLATION_SIZE stars before the background stars form
+        the figure ('*'); the others are '.'. '+' is the player.
+        """
+        stars = self.riddle_data[1]
+        # two columns per unit, one row per unit. Half steps round away from
+        # the axis, so no star above or below it is drawn on it.
+        cells = [(int(2 * x), int(math.copysign(math.ceil(abs(y)), y)))
+                 for x, y in stars]
+        left = min(0, *(col for col, _ in cells))
+        right = max(0, *(col for col, _ in cells))
+        bottom = min(0, *(row for _, row in cells))
+        top = max(0, *(row for _, row in cells))
+        grid = [[' '] * (right - left + 1) for _ in range(top - bottom + 1)]
+        for col in range(left, right + 1):
+            grid[top][col - left] = '-'
+        for row in range(bottom, top + 1):
+            grid[top - row][-left] = '|'
+        grid[top][-left] = '+'
+        figure = set(self.constellation)
+        for point, (col, row) in zip(stars, cells):
+            if point not in figure:
+                grid[top - row][col - left] = '.'
+        for point, (col, row) in zip(stars, cells):
+            if point in figure:
+                grid[top - row][col - left] = '*'
+        return "\n".join(''.join(line).rstrip() for line in grid) + "\n"
 
     def _calculate_correct_answer(self):
         self.correct_answer: int = self.riddle_data[0]
@@ -225,7 +257,7 @@ class ForestLevel3(Riddle):
         y_shift = random.randint(-5, 5)
         star_map = [(random.randint(-10, 0), random.randint(-10, 10))
                     for _ in range(random.randint(5, 7))]
-        star_map += [(-9 + x_shift, -0.5 + y_shift),
+        self.constellation = [(-9 + x_shift, -0.5 + y_shift),
                      (-8 + x_shift, 0 + y_shift),
                      (-7 + x_shift, -0.5 + y_shift),
                      (-6 + x_shift, 2 + y_shift),
@@ -239,8 +271,9 @@ class ForestLevel3(Riddle):
                      (-4 + x_shift, -3 + y_shift),
                      (-4 + x_shift, 3 + y_shift),
                      (-3.5 + x_shift, 3.5 + y_shift)]
+        star_map += self.constellation
 
-        north_polar_star = star_map[-1]
+        north_polar_star = self.constellation[-1]
         star_map += [(random.randint(0, 10), random.randint(-10, 10))
                      for _ in range(random.randint(5, 7))]
 
@@ -441,8 +474,9 @@ class ForestLevel7(Riddle):
 
     def _ask_for_answer_and_compare(self) -> bool:
         while 1:
-            self.answer = input(Question.LEVEL_6)
+            self.answer = input(Question.LEVEL_7)
             if is_input_valid(self.answer, ['r', 'l', 'f', 'k']):
+                self.answer = self.answer.lower()
                 time.sleep(3)
                 if self.answer == 'r':
                     print(f"{self.player.name} jumps to the right")

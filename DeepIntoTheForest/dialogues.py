@@ -197,7 +197,9 @@ class Info(StrEnum):
 
     LEVEL_3 = "\nTake a look into the stars to find our next direction, " + \
         "the only thing you know is that you have to head NORTH:###\nMaybe " + \
-        "that helps to find in which of these directions you shoud go ...\n"
+        "that helps to find in which of these directions you shoud go ...###" + \
+        "The stars (*) form a figure; the North Star is the upper tip of its " + \
+        "rising tail. You stand at the +.\n"
 
     LEVEL_5 = "\n\t[0] no risk to die###\t[1] one crack = 10% risk to die###" + \
         "\t[2] two cracks = 20% risk to die###\t.\n\t.\n\t.###\t[10] the " + \
