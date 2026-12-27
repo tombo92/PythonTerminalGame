@@ -176,3 +176,38 @@ class TestForestLevel8:
             level1._generate_riddle_data()
             level2._generate_riddle_data()
         assert level1.riddle_data != level2.riddle_data
+
+
+# ── Regressions: both levels were unplayable on the server ───────────────────
+
+class TestForestLevel3StarMap:
+    """Without a clipboard the star map has to be on screen."""
+
+    def test_map_is_printed_and_shows_the_north_star(self, player):
+        from DeepIntoTheForestLevels import ForestLevel3
+        level = ForestLevel3(player)
+        for _ in range(200):
+            level._generate_riddle_data()
+            drawing = level._render_star_map()
+            rows = drawing.rstrip("\n").split("\n")
+            origin_row = next(i for i, row in enumerate(rows) if "+" in row)
+            origin_col = rows[origin_row].index("+")
+            x, y = level.constellation[-1]
+            rise = int(abs(y) + 0.5) * (1 if y > 0 else -1)
+            assert rise != 0
+            row = origin_row - rise
+            col = origin_col + int(2 * x)
+            assert rows[row][col] == "*"
+        with patch("time.sleep"), patch("builtins.print") as printed:
+            level._give_necessary_information()
+        assert any("*" in str(call) and "+" in str(call) for call in printed.call_args_list)
+
+
+class TestForestLevel7Question:
+    def test_asks_a_question_and_accepts_capitals(self, player):
+        level = ForestLevel7(player)
+        level.correct_answer = "k"
+        with patch("time.sleep"), patch("builtins.print"), \
+                patch("builtins.input", return_value="K") as asked:
+            assert level._ask_for_answer_and_compare() is True
+        assert "[r, l, f, k]" in asked.call_args.args[0]
