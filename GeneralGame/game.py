@@ -57,8 +57,9 @@ class TerminalGame(ABC):
     def _create_new_player(self) -> Player:
         while 1:
             name = input("\nWho is playing this game?: ")
-            if not name.isalpha() or len(name) < 3:
-                print("Your name should at minimum constists of three LETTERS.")
+            # Only A to Z: a later level encrypts the name with that alphabet.
+            if not (name.isascii() and name.isalpha()) or len(name) < 3:
+                print("Your name should consist of at least three LETTERS (A to Z).")
                 continue
             while 1:
                 if name.lower() == "wessel":

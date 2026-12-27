@@ -127,6 +127,11 @@ jobs:
           git fetch --quiet origin master
           if [ "$(git rev-parse origin/master)" = "$GITHUB_SHA" ]; then
             echo "latest=true" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet "$GITHUB_SHA" origin/master -- . ':!*.md' ':!.gitignore' ':!LICENSE' ':!DeepIntoTheForest/dist'; then
+            # Only files that start no run of their own (paths-ignore above):
+            # nobody else would release this commit, so take them along.
+            git merge --quiet --ff-only origin/master
+            echo "latest=true" >> "$GITHUB_OUTPUT"
           else
             echo "master is ahead of $GITHUB_SHA, the newer run releases."
             echo "latest=false" >> "$GITHUB_OUTPUT"
