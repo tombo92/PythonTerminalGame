@@ -211,3 +211,11 @@ class TestForestLevel7Question:
                 patch("builtins.input", return_value="K") as asked:
             assert level._ask_for_answer_and_compare() is True
         assert "[r, l, f, k]" in asked.call_args.args[0]
+
+
+class TestForestLevel9Ending:
+    def test_ending_names_no_real_people_or_places(self):
+        from dialogues import Success
+        ending = " ".join(str(getattr(Success, f"LEVEL_9_{part}")) for part in "ABCDEF")
+        for personal in ("Vicky", "Tom ", "Team Awesome", "JUNGFERNHEIDE", "family"):
+            assert personal not in ending

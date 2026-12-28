@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 # @Date    : 2022-06-01 17:38:02
-# @Author  : Tom Brandherm
 # @Python  : 3.10
 # @Link    : https://github.com/tombo92
 # @Version : 1.1.1
@@ -82,7 +81,7 @@ class ForestLevel0(Riddle):
             "\t \x1B[1m3\033[0m. Sometimes you have to press enter to continue your journey.",
             "\t \x1B[1m4\033[0m. Most of the time it is enough to enter the first letter of the possible answers.",
             clipboard_rule,
-            "\t \x1B[1m6\033[0m. Don't blame our perfect creator (yes, praise Tom) for your failur.",
+            "\t \x1B[1m6\033[0m. Don't blame our perfect creator for your failur.",
             "\t \x1B[1m7\033[0m. Be smart and persistant to receive your reward."], delay=2)
 
     def _calculate_correct_answer(self):

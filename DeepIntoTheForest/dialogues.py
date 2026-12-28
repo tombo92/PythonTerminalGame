@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 # @Date    : 2022-08-15 09:14:56
-# @Author  : Tom Brandherm
 # @Python  : 3.10
 # @Link    : https://github.com/tombo92
 # @Version : 1.1.0
@@ -131,12 +130,10 @@ class Success(StrEnum):
     LEVEL_9_B = "WAIT, what about the promised treasure????\n"
     LEVEL_9_C = "You holding something into your hand: \n"
     LEVEL_9_D = "you have shown great courage and wisdome and that shouldn't go unrewarded:\n\n"
-    LEVEL_9_E = "\t\tChoose two brave companions of your choice (e.g. Vicky " + \
-        "and Tom) and take your family into the next adventure.###" + \
-        "\t\tThe next forest \"WALDHOCHSEILGARTEN JUNGFERNHEIDE\" is " + \
-        "waiting for you ...\n\n###\tPlease send a screenshot of this out " + \
-        "into the world to start the preparation.\n\n"
-    LEVEL_9_F = "conqueror of the forest! Team Awesome is proud of you"
+    LEVEL_9_E = "\t\tYou are now an official guardian of the forest.###" + \
+        "\t\tChoose two brave companions, the next forest is already " + \
+        "waiting for you ...\n\n"
+    LEVEL_9_F = "conqueror of the forest!"
 
 
 class Failure(StrEnum):
