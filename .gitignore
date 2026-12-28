@@ -9,3 +9,6 @@ build/
 *.spec
 ### Secrets ###
 .env
+
+# built by the release workflow and attached to the GitHub release
+DeepIntoTheForest/dist/

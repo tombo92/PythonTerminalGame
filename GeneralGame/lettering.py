@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 # @Date    : 2022-08-16 09:26:41
-# @Author  : Tom Brandherm
 # @Python  : 3.10
 # @Link    : https://github.com/tombo92
 # @Link    : https://patorjk.com/software/taag/

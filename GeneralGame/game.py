@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 # @Date    : 2022-08-12 13:47:51
-# @Author  : Tom Brandherm
 # @Python  : 3.10
 # @Link    : https://github.com/tombo92
 # @Version : 1.1.0
